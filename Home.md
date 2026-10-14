@@ -21,6 +21,7 @@ UPL ha evolucionado más allá de una capa de interoperabilidad: es un **lenguaj
 ## 🗺️ Mapa de Navegación de la Wiki
 
 ### 🇪🇸 Documentación en Español
+* [[🌍 Lenguajes e Idiomas Soportados|Lenguajes-Soportados]]: Catálogo completo de más de 30 lenguajes de programación y 57 idiomas naturales.
 * [[Sintaxis y Gramática Oficial|Sintaxis-y-Gramatica]]: Palabras clave, tipos primitivos, `comp3`, punteros, arrays y directivas de silicio.
 * [[Compilador y Arquitectura|Compilador-y-Arquitectura]]: Pipeline del compilador `uplc`, AST tipado, generador C99 y Ensamblador x86_64 Bare-Metal.
 * [[Diccionario de Errores Multi-SO|Diccionario-de-Errores]]: Resolución de fallos en Windows, Linux y CPU en 57 idiomas.
@@ -28,6 +29,7 @@ UPL ha evolucionado más allá de una capa de interoperabilidad: es un **lenguaj
 * [[Manifiesto Soberano|Manifiesto-Soberano]]: Filosofía y visión técnica del lenguaje para el siglo XXI.
 
 ### 🇬🇧 English Documentation
+* [[🌍 Supported Languages Catalog|Supported-Languages]]: Complete catalog of 30+ programming languages and 57 natural world languages.
 * [[Quickstart Guide|Quickstart-English]]: Getting started with UPL toolchain.
 * [[Syntax & Grammar Specification|Syntax-and-Grammar]]: Keywords, types, and directives reference.
 * [[Compiler Architecture|Compiler-Architecture]]: The 4-stage compilation pipeline and dual-backends.

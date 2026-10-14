@@ -1,6 +1,7 @@
 ### 🛡️ UPL Wiki Navigation
 
 * [[🏠 Inicio / Home|Home]]
+* [[🌍 Lenguajes Soportados|Lenguajes-Soportados]]
 
 ---
 
@@ -15,6 +16,7 @@
 
 #### 🇬🇧 English Documentation
 * [[🚀 Quickstart Guide|Quickstart-English]]
+* [[🌍 Supported Languages|Supported-Languages]]
 * [[📖 Syntax & Grammar|Syntax-and-Grammar]]
 * [[⚙️ Compiler Architecture|Compiler-Architecture]]
 * [[🪟 Multi-OS Error Dict|Error-Dictionary]]
