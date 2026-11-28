@@ -9,12 +9,12 @@ UPL (Universal Polyglot Layer) está diseñado desde sus cimientos para ser el *
 
 ```mermaid
 graph TD
-    A[Lenguaje Externo] --> B{Mecanismo de Integración en UPL}
-    B -->|C, C++, Rust, Zig| C[C-ABI Directo / Zero-Copy Memory]
-    B -->|Python, JS, Lua, Ruby| D[Bloques embed lang { ... }]
-    B -->|x86_64, ARM, RISC-V| E[Ensamblador Directo asm { ... }]
-    B -->|COBOL, Fortran, Ada| F[Tipos Exactos NeuroCOBOL COMP-3]
-    C --> G[UPL Engine / Binario Soberano]
+    A["Lenguaje Externo"] --> B{"Mecanismo de Integración en UPL+"}
+    B -->|"C, C++, Rust, Zig"| C["C-ABI Directo / Zero-Copy Memory"]
+    B -->|"Python, JS, Lua, Ruby"| D["Bloques embed lang"]
+    B -->|"x86_64, ARM, RISC-V"| E["Ensamblador Directo asm"]
+    B -->|"COBOL, Fortran, Ada"| F["Tipos Exactos NeuroCOBOL COMP-3"]
+    C --> G["UPL+ Engine / Binario Soberano o .wasm"]
     D --> G
     E --> G
     F --> G

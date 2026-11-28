@@ -1,45 +1,47 @@
-# ⚙️ ARQUITECTURA DEL COMPILADOR UPL (`uplc`)
-## Pipeline de Compilación, Generación de Código y Silicon Landing-Pads
+# ⚙️ ARQUITECTURA DEL COMPILADOR UPL+ v2.3.0 (`uplc`)
+## Pipeline Nativo C99 (Dragon Book), Auditoría Formal `uplc audit` y WebAssembly
 
 ---
 
-### 1. El Pipeline en 4 Fases
+### 1. El Pipeline Nativo en C99 (0% Dependencias)
 
-El compilador de UPL procesa el código fuente a través de cuatro etapas deterministas:
+El compilador autónomo `uplc` (100% ANSI C99) procesa el código fuente a través de etapas deterministas:
 
 ```mermaid
 graph TD
-    A[Código Fuente .upl] --> B[Tokenizador: upl_lexer.py]
-    B --> C[Analizador Sintáctico: upl_parser.py]
-    C --> D[Árbol AST Tipado: upl_ast.py]
-    D --> E{Generador de Código}
-    E -->|Target: C| F[upl_codegen_c.py -> ANSI C99]
-    E -->|Target: ASM| G[upl_codegen_asm.py -> x86_64 NASM Long Mode]
+    A["Código Fuente .upl"] --> B["Analizador Léxico: lexer.c / lexer.h"]
+    B --> C["Asignador por Bloques: upl_arena.c"]
+    C --> D["Parser Pratt y AST: upl_parser.c / upl_ast.c"]
+    D --> E["Auditoría Formal: uplc audit (defer LIFO / lock_rank)"]
+    E --> F["Motor COMP-3 BCD: runtime/upl_comp3.c"]
+    F --> G["Generador C99: upl_codegen.c"]
+    G --> H{"Opciones de Salida"}
+    H -->|"--emit-c"| I["Código ANSI C99 Estándar"]
+    H -->|"Salida Binaria"| J["GCC / Clang -> Binario Nativo o .wasm (807 B)"]
 ```
 
-1. **Tokenizador Bilingüe (`upl_lexer.py`):** Clasifica los caracteres del código fuente en tokens léxicos tipados, procesa directivas `@`, constantes hexadecimales y extrae bloques inline `asm { ... }` y `embed { ... }`.
-2. **Parser y AST (`upl_parser.py` y `upl_ast.py`):** Construye un árbol de sintaxis abstracta con validación de tipos, precedencia matemática de operadores e inmutabilidad estricta.
-3. **Generador ANSI C99 (`upl_codegen_c.py`):** Emite código C estándar con estructuras empaquetadas, prototipos seguros y compatibilidad universal con GCC, Clang y MSVC.
-4. **Generador Ensamblador x86_64 NASM (`upl_codegen_asm.py`):** Emite código máquina puro en Long Mode (64 bits) para **Ring 0 / Bare-Metal**, ideal para arrancar directamente en CPUs físicas o máquinas virtuales como QEMU sin ningún sistema operativo debajo.
+1. **Tokenizador Bilingüe (`lexer.c` / `lexer.h`):** Clasifica tokens léxicos con paridad ES/EN (`own`/`propio`, `move`/`mover`, `lock_rank`/`rango_bloqueo`, `shared`/`compartido`, `readonly`/`solo_lectura`), directivas `@` y bloques `embed "c" { ... }` / `asm { ... }`.
+2. **Asignador por Arenas (`upl_arena.c`):** Bloques contiguos de 64 KB para el AST con liberación instantánea $O(1)$.
+3. **Parser Pratt y Auditor Formal (`upl_parser.c`, `upl_ast.c`):** Valida tipos, precedencia de operadores, cobertura LIFO de `defer`, jerarquía anti-deadlock `lock_rank` e inmutabilidad `shared readonly`.
+4. **Generador ANSI C99 y WebAssembly (`upl_codegen.c`):** Emite código C99 estándar compilable a ejecutables nativos Windows/Linux/macOS o módulos `.wasm` ultra-ligeros (ej. núcleo de **807 bytes** en `GH-Bot-Radar`).
 
 ---
 
-### 2. Resiliencia Activa: UPL frente a Rust y C++
+### 2. Resiliencia Activa: UPL+ frente a Rust y C++
 
-* **El Problema de Rust:** Cuando Rust se enfrenta a un error irrecuperable en producción, invoca `panic!`, mata el proceso y provoca la caída del servicio. Además, en controladores y kernels obliga a usar `unsafe { ... }`, perdiendo sus protecciones.
-* **La Solución de UPL (Landing-Pads y Auto-Sanación):**
-  1. Cada bloque de datos crítico se delimita con un **Landing-Pad DVTRGAS-30** con sello canónico `0xAA30`.
-  2. Si ocurre una alteración de memoria o un error de hardware, el Landing-Pad intercepta la desviación y ejecuta un **Rollback Atómico** al último `@snapshot` válido.
-  3. El sistema **nunca se cuelga** y recupera su estado seguro en nanosegundos.
+* **El Problema de Rust:** Cuando Rust se enfrenta a un error irrecuperable en producción, invoca `panic!`, mata el proceso y provoca la caída del servicio. Además, en controladores y kernels obliga a usar `unsafe { ... }`.
+* **La Solución de UPL+ v2.3.0:**
+  1. **Auditoría Formal (`uplc audit`):** Verifica estáticamente que todo recurso `own` tenga liberación `defer` LIFO y que no existan inversiones de `lock_rank`.
+  2. **Landing-Pads DVTRGAS-30 (`0xAA30`) y `@snapshot`:** Intercepta alteraciones de memoria y ejecuta **Rollback Atómico** sin colgar el sistema.
 
 ---
 
-### 3. Modos de Uso del Compilador CLI
+### 3. Modos de Uso del Compilador CLI (`uplc`)
 
-El compilador dispone de comandos unificados accesibles mediante `python upl.py` o los ejecutables `upl.bat` (Windows) y `upl.sh` (Linux):
+Accesible directamente mediante `bin/uplc.exe` (Windows), `upl.bat` o `./upl.sh` (Linux/macOS):
 
-* **`upl run <archivo.upl>`**: Compila y ejecuta el programa de inmediato.
-* **`upl build <archivo.upl> -t c`**: Genera el código C99 correspondiente.
-* **`upl build <archivo.upl> -t asm --baremetal`**: Genera el ensamblador puro de 64 bits para Ring 0.
-* **`upl repl`**: Inicia la Consola Interactiva Avanzada.
-* **`upl diag <codigo> -l <idioma>`**: Desglosa y explica cualquier código de error del procesador o del sistema operativo.
+* **`uplc audit <archivo.upl>`**: Ejecuta la auditoría formal estática (LIFO `defer`, `lock_rank`, fugas de handles/memoria).
+* **`uplc run <archivo.upl>`**: Compila y ejecuta el programa de inmediato.
+* **`uplc <archivo.upl> --emit-c -o salida.c`**: Genera el código ANSI C99 correspondiente.
+* **`upl_pm verify`**: Verifica la integridad SHA-256 de los 34 módulos certificados.
+* **`c2upl <archivo.c>`**: Transpila código C99 existente a sintaxis UPL+.

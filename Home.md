@@ -1,20 +1,40 @@
-# 🛡️ PORTAL OFICIAL DE LA WIKI: LENGUAJE DE PROGRAMACIÓN UPL
-## Universal Polyglot Layer (UPL) — Un Lenguaje de Programación Avanzado Totalmente Nuevo
-### Standalone Sovereign Systems Programming Language & Toolchain
+# 🛡️ PORTAL OFICIAL DE LA WIKI: LENGUAJE DE PROGRAMACIÓN UPL+ v2.3.0
+## Universal Polyglot Layer Plus (UPL+) — Sovereign Systems & Tier-1 Upstream Verification Edition
+### Standalone Deterministic Systems Programming Language & Pure C99 Native Toolchain
 
-Bienvenido a la Wiki Oficial de **UPL (Universal Polyglot Layer)**. Este espacio contiene toda la documentación técnica, manuales de referencia, arquitectura del compilador y guías prácticas del nuevo lenguaje soberano para sistemas críticos.
+Bienvenido a la Wiki Oficial de **UPL+ (Universal Polyglot Layer Plus)** — **v2.3.0**. Este espacio contiene toda la documentación técnica, manuales de referencia, arquitectura del compilador nativo `uplc` (0% dependencias Python) y guías prácticas del lenguaje soberano para sistemas críticos.
 
 ---
 
-## 💎 ¿Qué es UPL y por qué es un Lenguaje Totalmente Nuevo?
+## 💎 Novedades de UPL+ v2.3.0
 
-UPL ha evolucionado más allá de una capa de interoperabilidad: es un **lenguaje de programación de sistemas autónomo, independiente y de primera clase**, creado para resolver de raíz las vulnerabilidades estructurales del software moderno:
+1. **Auditoría Formal de Ciclo de Vida (`uplc audit`):** Verificación determinista de cobertura `defer` LIFO, jerarquía anti-deadlock (`lock_rank`), propiedad lineal (`own`/`move`) e inmutabilidad (`shared readonly`) para garantizar **0 memory & handle leaks**.
+2. **Compilación Ultra-Ligera a WebAssembly (`.wasm`):** Demostrada en producción con el núcleo de **807 bytes** sin dependencias de [**GH-Bot-Radar**](https://cyberenigma-lgtm.github.io/gh-bot-radar/).
+3. **Suite de Validación Empírica (15 Casos Reales):** Auditorías verificadas sobre runtimes y aplicaciones críticas (`microsoft/PowerToys`, `dotnet/runtime`) documentadas en [`Proyectos_en_Revision/`](https://github.com/cyberenigma-lgtm/UNIVERSAL-POLYGLOT-LAYER-UPL/tree/main/Proyectos_en_Revision).
+4. **Quickstart Multiplataforma (`examples/quickstart_30s.upl`):** Prueba de estrés de 250 ciclos Win32/POSIX con `delta = 0` descriptores fugados.
+5. **Aritmética Exacta NeuroCOBOL (`comp3`) y Soberanía Bilingüe (ES / EN):** Tipos decimales BCD sin errores de redondeo IEEE 754 y paridad nativa completa entre español e inglés (`funcion`/`fn`, `propio`/`own`, `posponer`/`defer`).
 
-1. **Supera la fragilidad de C y C++:** Elimina los desbordamientos de búfer mediante **Landing-Pads en silicio** y verificación de paridad canónica (`0xAA30`).
-2. **Supera el bloqueo destructivo de Rust:** Frente a un fallo crítico, Rust ejecuta `panic!`, abortando el proceso o tirando el kernel. UPL introduce **Puntos de Control Atómicos (`@snapshot`) y Auto-Sanación**, restaurando el estado válido en nanosegundos sin caída de servicio.
-3. **Aritmética Exacta NeuroCOBOL (`comp3`):** Tipos nativos decimales empaquetados en BCD con sello de autoridad `0x4A4D4D43`, eliminando los errores de redondeo de coma flotante de IEEE 754 en finanzas y computación crítica.
-4. **Soberanía Bilingüe Real (Español / Inglés):** Primer lenguaje en el mundo con paridad nativa completa para programar en tu idioma (`funcion`, `sea`, `mutable`, `estructura`, `si`, `retornar` o `fn`, `let`, `mut`, `struct`, `if`, `return`).
-5. **Diagnóstico Multi-SO en 57 Idiomas:** Motor inteligente que traduce códigos de error NTSTATUS de Windows, señales POSIX de Linux y excepciones de CPU x86_64.
+---
+
+## ⚡ Comandos Rápidos del Compilador Nativo (`uplc`)
+
+```bash
+# Auditar ciclo de vida (defer LIFO, fugas de handles/memoria)
+./bin/uplc.exe audit examples/quickstart_30s.upl
+
+# Compilar y ejecutar el Quickstart multiplataforma (delta = 0)
+./bin/uplc.exe run examples/quickstart_30s.upl
+
+# Emitir código ANSI C99 estándar
+./bin/uplc.exe examples/quickstart_30s.upl --emit-c -o salida.c
+
+# Verificar integridad SHA-256 de los 34 módulos certificados
+./bin/upl_pm.exe verify
+
+# Ejecutar la suite completa (8/8 suites PASS en Windows y Linux)
+./test.bat   # Windows
+./test.sh    # Linux / macOS
+```
 
 ---
 
@@ -37,27 +57,6 @@ UPL ha evolucionado más allá de una capa de interoperabilidad: es un **lenguaj
 * [[Compiler Architecture|Compiler-Architecture]]: The 4-stage compilation pipeline and dual-backends.
 * [[Multi-OS Error Dictionary|Error-Dictionary]]: Real-time diagnostic decoding across 57 languages.
 * [[Examples Gallery|Examples-Gallery]]: Practical bare-metal and exact math implementations.
-
----
-
-## ⚡ Comandos Rápidos del Compilador
-
-```bash
-# Compilar y ejecutar un programa UPL al instante
-python upl.py run examples/ejemplo_soberano.upl
-
-# Compilar a código C99 optimizado
-python upl.py build examples/ejemplo_soberano.upl -t c -o salida.c
-
-# Compilar a Ensamblador x86_64 Long Mode (Ring 0 / Bare-Metal)
-python upl.py build examples/ejemplo_soberano.upl -t asm --baremetal -o salida.asm
-
-# Iniciar la Consola Interactiva Avanzada (REPL)
-python upl.py repl
-
-# Diagnosticar un código de error de Windows o CPU en tu idioma
-python upl.py diag 0xC0000005 -l es
-```
 
 ---
 

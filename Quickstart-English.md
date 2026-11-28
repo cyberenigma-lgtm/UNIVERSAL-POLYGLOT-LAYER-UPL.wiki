@@ -1,52 +1,34 @@
-# 🚀 UPL PROGRAMMING LANGUAGE - QUICKSTART GUIDE
-## The Next-Generation Sovereign Systems Language
+# 🚀 UPL+ v2.3.0 — 30-SECOND QUICKSTART GUIDE
+## Sovereign Systems & Tier-1 Upstream Verification Edition
 
-Welcome to the official documentation of **UPL (Universal Polyglot Layer)**. UPL is an independent, first-class systems programming language designed from scratch for extreme hardware performance, bilingual sovereignty, and self-healing resilience superior to Rust and C++.
-
----
-
-### 🌟 Why is UPL a Completely New Language?
-
-1. **Dedicated Native Compiler (`uplc`):** Built with its own lexical scanner, recursive-descent parser, typed Abstract Syntax Tree (AST), and dual code generators for ANSI C99 and x86_64 NASM Long Mode.
-2. **First-Class Dual Syntax:** The first language worldwide with full native syntax parity between Spanish and English.
-3. **Silicon Landing-Pads (DVTRGAS-30 0xAA30):** Automatic boundary guard pages with canonical parity checks that prevent buffer overflows before execution touches adjacent memory.
-4. **Self-Healing Resilience (`@snapshot`):** Unlike Rust’s process-killing `panic!`, UPL captures atomic state checkpoints and rolls back execution in nanoseconds without service downtime.
-5. **Exact Decimal Math (`comp3`):** Native BCD packed decimals that completely eliminate floating-point IEEE-754 rounding inaccuracies in financial and critical computations.
+Welcome to the official documentation of **UPL+ (Universal Polyglot Layer Plus) v2.3.0**. UPL+ is a standalone, deterministic systems programming language with a **100% pure C99 native compiler (`uplc`)**, formal lifecycle auditing (`uplc audit`), and zero-dependency WebAssembly compilation.
 
 ---
 
-### 📦 Your First UPL Program
+### 🌟 Key Capabilities in v2.3.0
 
-Save as `hello_sovereign.upl`:
-
-```rust
-module demo;
-
-pub fn main() -> i32 {
-    let mut counter: i32 = 0;
-    while counter < 5 {
-        counter = counter + 1;
-    }
-    return counter;
-}
-```
+1. **Formal Lifecycle Audit (`uplc audit`):** Deterministic static verification of LIFO `defer` coverage, `lock_rank` deadlock prevention, `own`/`move` ownership, and `shared readonly` immutability (**0 memory & handle leaks**).
+2. **Ultra-Lightweight WebAssembly (`.wasm`):** Proven in production with the **807-byte** zero-dependency core of [**GH-Bot-Radar**](https://cyberenigma-lgtm.github.io/gh-bot-radar/).
+3. **Empirical Validation Suite (15 Real-World Cases):** Verified audits and surgical patches for `microsoft/PowerToys` and `dotnet/runtime` in [`Proyectos_en_Revision/`](https://github.com/cyberenigma-lgtm/UNIVERSAL-POLYGLOT-LAYER-UPL/tree/main/Proyectos_en_Revision).
+4. **Exact Decimal Math (`comp3`) & Bilingual Parity (ES / EN):** Native BCD packed decimals plus full Spanish/English keyword parity.
 
 ---
 
-### ⚡ Running & Compiling
+### ⚡ 30-Second Multiplatform Quickstart (`examples/quickstart_30s.upl`)
 
-From the root directory:
+Run a 250-cycle Win32 `CreateEventW`/`CloseHandle` (or POSIX `/dev/null` FD) stress test and verify `delta = 0` leaked handles:
 
 ```bash
-# Direct one-step execution
-python upl.py run hello_sovereign.upl
+# 1. Run formal static lifecycle audit
+./bin/uplc.exe audit examples/quickstart_30s.upl
 
-# Compile to optimized C99 source code
-python upl.py build hello_sovereign.upl -t c -o output.c
+# 2. Compile and execute natively (Windows or Linux/macOS)
+./bin/uplc.exe run examples/quickstart_30s.upl
 
-# Compile to pure x86_64 Long Mode Assembly for Ring 0 (Bare-Metal / Firmware)
-python upl.py build hello_sovereign.upl -t asm --baremetal -o output.asm
+# 3. Emit standard ANSI C99
+./bin/uplc.exe examples/quickstart_30s.upl --emit-c -o output.c
 
-# Launch the Advanced Interactive REPL
-python upl.py repl
+# 4. Run full 8/8 verification suite
+./test.bat   # Windows
+./test.sh    # Linux / macOS
 ```
