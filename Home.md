@@ -38,6 +38,16 @@ Bienvenido a la Wiki Oficial de **UPL+ (Universal Polyglot Layer Plus)** — **v
 
 ---
 
+## 🆕 Novedades UPL+ v3.0.0
+
+* [[📘 Manual Completo v3.0.0|Manual-Completo-v3]]: Manual oficial en 6 bloques (Identidad, Puesta en marcha, UPL Core, Absorción políglota, Biblioteca estándar y Arquitecturas reales).
+* [[⚡ Comandos y Uso v3.0.0|Comandos-y-Uso-v3]]: Referencia completa de `uplc`, `upl_pm`, `upl_lsp`, `c2upl`, flags y depuración con `#line`.
+* [[🏗️ Estructura y Módulos v3.0.0|Estructura-y-Modulos-v3]]: Arquitectura del compilador (`compiler/`), herramientas (`tools/`), extensión VS Code y los 23 módulos estándar (`modules/std/`).
+* [[📋 Dosier Técnico v3.0.0|Dosier-Tecnico-v3]]: Comparativa técnica `v2.x → v3.0.0`, inventario de cambios y verificación.
+* [[📖 Referencia del Lenguaje v3.0.0|Referencia-del-Lenguaje-v3]]: Guía rápida de sintaxis canónica UPL Core.
+
+---
+
 ## 🗺️ Mapa de Navegación de la Wiki
 
 ### 🇪🇸 Documentación en Español

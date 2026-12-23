@@ -4,6 +4,15 @@
 
 ---
 
+#### 🆕 UPL+ v3.0.0 (Documentación Actual)
+* [[📘 Manual Completo v3.0.0|Manual-Completo-v3]]
+* [[⚡ Comandos y Uso v3.0.0|Comandos-y-Uso-v3]]
+* [[🏗️ Estructura y Módulos v3.0.0|Estructura-y-Modulos-v3]]
+* [[📋 Dosier Técnico v3.0.0|Dosier-Tecnico-v3]]
+* [[📖 Referencia del Lenguaje v3.0.0|Referencia-del-Lenguaje-v3]]
+
+---
+
 #### 🇪🇸 Documentación Español
 * [[💻 Lenguajes de Programación|Lenguajes-de-Programacion-Soportados]]
 * [[🗣️ 57 Idiomas del Compilador|Lenguajes-Soportados]]
